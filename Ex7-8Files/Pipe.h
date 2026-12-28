@@ -47,7 +47,7 @@
 
 #pragma endregion
 
-#define BUFFER_SIZE		1024 // 1K
+#define BUFFER_SIZE		1024
 
 class Pipe
 {
@@ -59,135 +59,125 @@ private:
 
 public:
 
-	Pipe()
+	Pipe() // set the pipe name
 	{
 #ifdef _WIN32
-		// Prepare the pipe name
+
 		strPipeName = (LPTSTR)TEXT("\\\\.\\pipe\\chessPipe");
 #endif
 	}
 
-	bool connect()
+	bool connect() // connect to the graphics
 	{
 #ifdef _WIN32
 		hPipe = CreateFile(
-			strPipeName,			// Pipe name 
-			GENERIC_READ |			// Read and write access 
+			strPipeName,
+			GENERIC_READ |
 			GENERIC_WRITE,
-			0,						// No sharing 
-			NULL,					// Default security attributes
-			OPEN_EXISTING,			// Opens existing pipe 
-			0,						// Default attributes 
-			NULL);					// No template file 
+			0,
+			NULL,
+			OPEN_EXISTING,
+			0,
+			NULL);
 
-		// Break if the pipe handle is valid. 
 		if (hPipe != INVALID_HANDLE_VALUE)
+        {
 			return true;
+        }
 
-		if (// Exit if an error other than ERROR_PIPE_BUSY occurs
+		if (
 			GetLastError() != ERROR_PIPE_BUSY
 			||
-			// All pipe instances are busy, so wait for 5 seconds
+
 			!WaitNamedPipe(strPipeName, 5000))
 		{
-			_tprintf(_T("Unable to open named pipe %s w/err 0x%08lx\n"),
-				strPipeName, GetLastError());
 			return false;
 		}
-
-		_tprintf(_T("The named pipe, %s, is connected.\n"), strPipeName);
+        hPipe = CreateFile(
+            strPipeName,
+            GENERIC_READ | GENERIC_WRITE,
+            0,
+            NULL,
+            OPEN_EXISTING,
+            0,
+            NULL);
+        return hPipe != INVALID_HANDLE_VALUE;
 #endif
 
 		return true;
 
 	}
 
-	bool sendMessageToGraphics(char* msg)
+	bool sendMessageToGraphics(char* msg) // send a message to the graphics
 	{
-#ifdef _WIN32	
-		//char ea[] = "SSS";
-		char* chRequest = msg;	// Client -> Server
+#ifdef _WIN32
+
+		char* chRequest = msg;
 		DWORD cbBytesWritten, cbRequestBytes;
 
-		// Send one message to the pipe.
 		cbRequestBytes = sizeof(TCHAR) * (lstrlen((chRequest)) + 1);
 
-		BOOL bResult = WriteFile(			// Write to the pipe.
-			hPipe,						// Handle of the pipe
-			chRequest,					// Message to be written
-			cbRequestBytes,				// Number of bytes to write
-			&cbBytesWritten,			// Number of bytes written
-			NULL);						// Not overlapped 
+		BOOL bResult = WriteFile(
+			hPipe,
+			chRequest,
+			cbRequestBytes,
+			&cbBytesWritten,
+			NULL);
 
-		if (!bResult/*Failed*/ || cbRequestBytes != cbBytesWritten/*Failed*/)
+        if (!bResult || cbRequestBytes != cbBytesWritten)
 		{
-			_tprintf(_T("WriteFile failed w/err 0x%08lx\n"), GetLastError());
 			return false;
 		}
-
-		_tprintf(_T("Sends %ld bytes; Message: \"%s\"\n"),
-			cbBytesWritten, chRequest);
 #endif
-
-		std::cout << msg << std::endl;
 		return true;
 
 	}
 
-	bool sendMessageToGraphics(const char* msg) {
-#ifdef _WIN32	
-		//char ea[] = "SSS";
-		char* chRequest = const_cast<char*>(msg);	// Client -> Server
+	bool sendMessageToGraphics(const char* msg) // send a message to the graphics
+	{
+#ifdef _WIN32
+
+        const char* chRequest = msg;
 		DWORD cbBytesWritten, cbRequestBytes;
 
-		// Send one message to the pipe.
 		cbRequestBytes = sizeof(TCHAR) * (lstrlen((chRequest)) + 1);
 
-		BOOL bResult = WriteFile(			// Write to the pipe.
-			hPipe,						// Handle of the pipe
-			chRequest,					// Message to be written
-			cbRequestBytes,				// Number of bytes to write
-			&cbBytesWritten,			// Number of bytes written
-			NULL);						// Not overlapped 
+		BOOL bResult = WriteFile(
+			hPipe,
+			chRequest,
+			cbRequestBytes,
+			&cbBytesWritten,
+			NULL);
 
-		if (!bResult/*Failed*/ || cbRequestBytes != cbBytesWritten/*Failed*/)
+        if (!bResult || cbRequestBytes != cbBytesWritten)
 		{
-			_tprintf(_T("WriteFile failed w/err 0x%08lx\n"), GetLastError());
 			return false;
 		}
-
-		_tprintf(_T("Sends %ld bytes; Message: \"%s\"\n"),
-			cbBytesWritten, chRequest);
 #endif
-
-		std::cout << msg << std::endl;
 		return true;
 
 	}
-	std::string getMessageFromGraphics()
+
+    std::string getMessageFromGraphics() // read a message from the graphics
 	{
-#ifdef _WIN32	
+#ifdef _WIN32
 
 		DWORD cbBytesRead;
 		DWORD cbReplyBytes;
-		TCHAR chReply[BUFFER_SIZE];		// Server -> Client
+		TCHAR chReply[BUFFER_SIZE];
 
 		cbReplyBytes = sizeof(TCHAR) * BUFFER_SIZE;
-		BOOL bResult = ReadFile(			// Read from the pipe.
-			hPipe,					// Handle of the pipe
-			chReply,				// Buffer to receive the reply
-			cbReplyBytes,			// Size of buffer 
-			&cbBytesRead,			// Number of bytes read 
-			NULL);					// Not overlapped 
+		BOOL bResult = ReadFile(
+			hPipe,
+			chReply,
+			cbReplyBytes,
+			&cbBytesRead,
+			NULL);
 
 		if (!bResult && GetLastError() != ERROR_MORE_DATA)
 		{
-			_tprintf(_T("ReadFile failed w/err 0x%08lx\n"), GetLastError());
 			return "";
 		}
-
-		_tprintf(_T("Receives %ld bytes; Message: \"%s\"\n"),
-			cbBytesRead, chReply);
 		std::string s = chReply;
 
 		std::streambuf* orig = std::cin.rdbuf();
@@ -203,13 +193,12 @@ public:
 		return str_input;
 	}
 
-	void close()
+	void close() // close the pipe
 	{
-#ifdef _WIN32	
+#ifdef _WIN32
 
 		CloseHandle(hPipe);
 #endif
 	}
-
 
 };

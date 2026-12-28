@@ -1,0 +1,14 @@
+.vs/
+Debug/
+Release/
+x64/
+Win32/
+*.vcxproj.user
+*.suo
+*.user
+*.obj
+*.pdb
+*.ilk
+*.log
+*.exe
+!Ex7-8Files/chessGraphics.exe

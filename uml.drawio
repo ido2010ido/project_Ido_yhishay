@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Chess" id="uml">
+    <mxGraphModel page="1" pageWidth="1185" pageHeight="525" grid="1" gridSize="10" pageScale="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Game" parent="1" vertex="1" value="Game" style="swimlane;horizontal=1;startSize=27;html=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=15;collapsible=0;">
+          <mxGeometry x="25" y="30" width="265" height="242" as="geometry" />
+        </mxCell>
+        <mxCell id="Gamecontent" parent="Game" vertex="1" value="&lt;b&gt;private&lt;/b&gt;&lt;br&gt;Board board&lt;br&gt;Pipe pipe&lt;br&gt;&lt;b&gt;public&lt;/b&gt;&lt;br&gt;void play()&lt;br&gt;&lt;br&gt;Two players: white and black&lt;br&gt;whiteTurn in Board tells&lt;br&gt;whose turn it is" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=14;strokeColor=none;fillColor=none;">
+          <mxGeometry x="0" y="27" width="265" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="Board" parent="1" vertex="1" value="Board" style="swimlane;horizontal=1;startSize=27;html=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=15;collapsible=0;">
+          <mxGeometry x="365" y="30" width="365" height="242" as="geometry" />
+        </mxCell>
+        <mxCell id="Boardcontent" parent="Board" vertex="1" value="&lt;b&gt;private&lt;/b&gt;&lt;br&gt;Piece* board[8][8]&lt;br&gt;bool whiteTurn&lt;br&gt;bool isCheck(bool white)&lt;br&gt;&lt;b&gt;public&lt;/b&gt;&lt;br&gt;int move(string move)&lt;br&gt;string getBoard()&lt;br&gt;Piece* getPiece(int row, int col)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=14;strokeColor=none;fillColor=none;">
+          <mxGeometry x="0" y="27" width="365" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="Piece" parent="1" vertex="1" value="Piece (abstract)" style="swimlane;horizontal=1;startSize=27;html=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=15;collapsible=0;">
+          <mxGeometry x="805" y="30" width="350" height="242" as="geometry" />
+        </mxCell>
+        <mxCell id="Piececontent" parent="Piece" vertex="1" value="&lt;b&gt;private&lt;/b&gt;&lt;br&gt;char type&lt;br&gt;&lt;b&gt;public&lt;/b&gt;&lt;br&gt;char getType()&lt;br&gt;bool isWhite()&lt;br&gt;virtual bool canMove(...)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=14;strokeColor=none;fillColor=none;">
+          <mxGeometry x="0" y="27" width="350" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="Rook" parent="1" vertex="1" value="Rook" style="swimlane;horizontal=1;startSize=27;html=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=15;collapsible=0;">
+          <mxGeometry x="20" y="367" width="175" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="Rookcontent" parent="Rook" vertex="1" value="&lt;b&gt;public&lt;/b&gt;&lt;br&gt;bool canMove(...)&lt;br&gt;&lt;b&gt;private&lt;/b&gt;&lt;br&gt;bool clearPath(...)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=14;strokeColor=none;fillColor=none;">
+          <mxGeometry x="0" y="27" width="175" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="King" parent="1" vertex="1" value="King" style="swimlane;horizontal=1;startSize=27;html=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=15;collapsible=0;">
+          <mxGeometry x="215" y="367" width="175" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="Kingcontent" parent="King" vertex="1" value="&lt;b&gt;public&lt;/b&gt;&lt;br&gt;bool canMove(...)&lt;br&gt;&lt;b&gt;private&lt;/b&gt;&lt;br&gt;bool clearPath(...)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=14;strokeColor=none;fillColor=none;">
+          <mxGeometry x="0" y="27" width="175" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="Bishop" parent="1" vertex="1" value="Bishop" style="swimlane;horizontal=1;startSize=27;html=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=15;collapsible=0;">
+          <mxGeometry x="410" y="367" width="175" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="Bishopcontent" parent="Bishop" vertex="1" value="&lt;b&gt;public&lt;/b&gt;&lt;br&gt;bool canMove(...)&lt;br&gt;&lt;b&gt;private&lt;/b&gt;&lt;br&gt;bool clearPath(...)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=14;strokeColor=none;fillColor=none;">
+          <mxGeometry x="0" y="27" width="175" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="Knight" parent="1" vertex="1" value="Knight" style="swimlane;horizontal=1;startSize=27;html=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=15;collapsible=0;">
+          <mxGeometry x="605" y="367" width="175" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="Knightcontent" parent="Knight" vertex="1" value="&lt;b&gt;public&lt;/b&gt;&lt;br&gt;bool canMove(...)&lt;br&gt;&lt;b&gt;private&lt;/b&gt;&lt;br&gt;bool clearPath(...)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=14;strokeColor=none;fillColor=none;">
+          <mxGeometry x="0" y="27" width="175" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="Queen" parent="1" vertex="1" value="Queen" style="swimlane;horizontal=1;startSize=27;html=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=15;collapsible=0;">
+          <mxGeometry x="800" y="367" width="175" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="Queencontent" parent="Queen" vertex="1" value="&lt;b&gt;public&lt;/b&gt;&lt;br&gt;bool canMove(...)&lt;br&gt;&lt;b&gt;private&lt;/b&gt;&lt;br&gt;bool clearPath(...)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=14;strokeColor=none;fillColor=none;">
+          <mxGeometry x="0" y="27" width="175" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="Pawn" parent="1" vertex="1" value="Pawn" style="swimlane;horizontal=1;startSize=27;html=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;fontStyle=1;fontSize=15;collapsible=0;">
+          <mxGeometry x="995" y="367" width="175" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="Pawncontent" parent="Pawn" vertex="1" value="&lt;b&gt;public&lt;/b&gt;&lt;br&gt;bool canMove(...)&lt;br&gt;&lt;b&gt;private&lt;/b&gt;&lt;br&gt;bool clearPath(...)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=14;strokeColor=none;fillColor=none;">
+          <mxGeometry x="0" y="27" width="175" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="gameBoard" source="Game" target="Board" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;startArrow=diamond;startFill=1;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="boardPieces" source="Board" target="Piece" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;startArrow=diamond;startFill=1;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inheritsRook" source="Rook" target="Piece" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inheritsKing" source="King" target="Piece" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inheritsBishop" source="Bishop" target="Piece" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inheritsKnight" source="Knight" target="Piece" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inheritsQueen" source="Queen" target="Piece" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inheritsPawn" source="Pawn" target="Piece" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#000000;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
