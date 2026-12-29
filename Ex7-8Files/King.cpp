@@ -17,4 +17,5 @@ bool King::canMove(Board&, int fromRow, int fromCol, int toRow, int toCol) // ch
     {
         return false;
     }
+    return true;
 }
