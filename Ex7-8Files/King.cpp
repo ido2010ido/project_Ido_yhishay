@@ -17,10 +17,4 @@ bool King::canMove(Board&, int fromRow, int fromCol, int toRow, int toCol) // ch
     {
         return false;
     }
-    return clearPath();
-}
-
-bool King::clearPath() // the king has no squares in the way
-{
-    return true;
 }

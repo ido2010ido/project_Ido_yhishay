@@ -96,8 +96,7 @@ bool Board::isCheck(bool white) // check if the king is under attack
     {
         for (int col = 0; col < 8; col++)
         {
-            if (board[row][col] != nullptr &&
-                board[row][col]->getType() == (white ? 'K' : 'k'))
+            if (board[row][col] != nullptr && board[row][col]->getType() == (white ? 'K' : 'k'))
             {
                 kingRow = row;
                 kingCol = col;
@@ -113,8 +112,7 @@ bool Board::isCheck(bool white) // check if the king is under attack
         for (int col = 0; col < 8; col++)
         {
             Piece* piece = board[row][col];
-            if (piece != nullptr && piece->isWhite() != white &&
-                piece->canMove(*this, row, col, kingRow, kingCol))
+            if (piece != nullptr && piece->isWhite() != white && piece->canMove(*this, row, col, kingRow, kingCol))
             {
                 return true;
             }
@@ -143,8 +141,7 @@ bool Board::hasLegalMove(bool white) // check if the player can move
                         continue;
                     }
                     Piece* target = board[toRow][toCol];
-                    if (target != nullptr && (target->isWhite() == white ||
-                        target->getType() == 'K' || target->getType() == 'k'))
+                    if (target != nullptr && (target->isWhite() == white || target->getType() == 'K' || target->getType() == 'k'))
                     {
                         continue;
                     }
@@ -170,14 +167,12 @@ bool Board::hasLegalMove(bool white) // check if the player can move
 
 int Board::move(std::string move) // move a piece and return the result
 {
-    if (move.length() != 4 || move[0] < 'a' || move[0] > 'h' ||
-        move[2] < 'a' || move[2] > 'h' || move[1] < '1' ||
-        move[1] > '8' || move[3] < '1' || move[3] > '8')
+    if (move.length() != 4 || move[0] < 'a' || move[0] > 'h' || move[2] < 'a' || move[2] > 'h' || move[1] < '1' || move[1] > '8' || move[3] < '1' || move[3] > '8')
     {
         return 5;
     }
     int fromCol = move[0] - 'a';
-    int fromRow = '8' - move[1];
+    int fromRow = '8' - move[1];    
     int toCol = move[2] - 'a';
     int toRow = '8' - move[3];
     if (fromRow == toRow && fromCol == toCol)
@@ -194,8 +189,7 @@ int Board::move(std::string move) // move a piece and return the result
     {
         return 3;
     }
-    if (!piece->canMove(*this, fromRow, fromCol, toRow, toCol) ||
-        (target != nullptr && (target->getType() == 'K' || target->getType() == 'k')))
+    if (!piece->canMove(*this, fromRow, fromCol, toRow, toCol) || (target != nullptr && (target->getType() == 'K' || target->getType() == 'k')))
     {
         return 6;
     }

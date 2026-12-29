@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 
-void Game::play() // run the game
+void Game::play() // Run the game
 {
     if (!pipe.connect())
     {
@@ -32,7 +32,7 @@ void Game::play() // run the game
     pipe.close();
 }
 
-void Game::playConsole() // read moves from the console
+void Game::playConsole() // Read moves from the console
 {
     std::string move;
     while (std::cin >> move && move != "quit")
